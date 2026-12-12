@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dff7eb"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png" type="image/png"><link rel="apple-touch-icon" href="icon.png">
+<title>WD Inventory</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap');
+:root{--mint:#e2f8ed;--mint2:#c9efdf;--pink:#ffe3ee;--pink2:#f7bfd5;--lav:#e9ddff;--blue:#bfe8f8;--ink:#46505a;--muted:#83918e;--white:#fff;--shadow:0 5px 18px #7db99c20}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e9fbf2,#fff1f6 65%,#f4edff);font-family:Nunito,system-ui,sans-serif;color:var(--ink);padding-bottom:88px}
+header{padding:22px 17px 16px;text-align:center;background:#ffffffb8;border-bottom:1px solid #fff;position:sticky;top:0;z-index:4;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;justify-content:center;gap:6px;font:900 27px Quicksand,sans-serif;letter-spacing:-1px;color:#6d7778}.brand .w{color:#f18db8}.brand .d{color:#a98add;margin-left:-7px}.brand small{font-size:19px;color:#7caa9a;letter-spacing:0}.books{font-size:23px;margin-left:3px}
+.verse{font:italic 10px Quicksand,sans-serif;letter-spacing:.25px;color:#c77d9f;margin-top:7px;line-height:1.6}
+main{max-width:760px;margin:auto;padding:16px}
+h2{font:800 20px Quicksand;margin:7px 0 14px;color:#617b71}.sub{color:var(--muted);font-size:12px;margin-top:-8px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.stat,.panel{background:#ffffffdc;border:1px solid white;border-radius:20px;padding:15px;box-shadow:var(--shadow)}
+.stat .ico{font-size:22px}.stat strong{display:block;font-size:20px;color:#a96d8d;margin-top:5px}.stat span{font-size:12px;color:var(--muted)}
+.panel{margin-top:13px}.panel h3{margin:0 0 12px;font:800 16px Quicksand;color:#718b80}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;gap:2px;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:#ffffffed;border-top:1px solid #f7dce8;backdrop-filter:blur(12px)}
+nav button{border:0;background:transparent;color:#87938e;font:700 10px Nunito;padding:5px 3px;border-radius:13px;flex:1}nav button b{display:block;font-size:20px;margin-bottom:2px}nav button.active{background:var(--pink);color:#c66f98}
+button,.btn{border:0;border-radius:13px;padding:10px 14px;background:var(--pink2);color:#654b59;font:800 13px Nunito;cursor:pointer}.btn.mint{background:var(--mint2)}.btn.lav{background:var(--lav)}.btnline{background:#fff;border:1px solid #f1d6e2}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}label{font-size:11px;color:#788680;font-weight:800;display:block}input,select,textarea{width:100%;margin-top:4px;padding:11px;border:1px solid #e7eee9;border-radius:12px;background:#fbfffd;color:var(--ink);font:600 14px Nunito;outline:none}input:focus,select:focus{border-color:#eaa9c6} .wide{grid-column:1/-1}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #eff2ef;font-size:13px}.item:last-child{border:0}.item strong{display:block}.muted{font-size:11px;color:var(--muted)}.pill{font-size:10px;background:var(--mint);padding:4px 8px;border-radius:99px}.empty{font-size:13px;color:#98a49e;text-align:center;padding:20px}
+.hidden{display:none!important}.notice{font-size:11px;color:#9a8290;margin-top:10px}
+.searchbox{margin:8px 0 12px}.suggestions{font-size:11px;color:#a06b88;margin-top:5px;min-height:14px}.status-good{background:#dcf5e6!important;color:#28784b!important}.status-bad{background:#ffe1e8!important;color:#b34261!important}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand"><span class="w">W</span><span class="d">D</span><span>INVENTORY</span><span class="books">📚</span></div><div class="verse">I MUST DECREASE HE MUST INCREASE<br>JOHN 3:30 🥀</div></header>
+<main>
+<section id="dashboard" class="page">
+<h2>Welcome to your little business 🌷</h2><div class="sub">Your business at a glance</div>
+<div class="grid">
+<div class="stat"><div class="ico">📦</div><span>Inventory items</span><strong id="sItems">0</strong></div>
+<div class="stat"><div class="ico">🏡</div><span>Stocks at home</span><strong id="sStocks">0</strong></div>
+<div class="stat"><div class="ico">💗</div><span>Potential profit</span><strong id="sPotential">₱0.00</strong></div>
+<div class="stat"><div class="ico">✨</div><span>Received profit</span><strong id="sReceived">₱0.00</strong></div>
+<div class="stat"><div class="ico">💸</div><span>Other expenses</span><strong id="sExpenses">₱0.00</strong></div>
+<div class="stat"><div class="ico">🌱</div><span>Capital balance</span><strong id="sCapital">₱0.00</strong></div>
+</div>
+<div class="panel"><h3>Quick reminder 💕</h3><div class="muted">Record deliveries when stocks arrive, and record dropping quantities when items leave your home stock.</div></div>
+</section>
+<section id="inventory" class="page hidden"><h2>Inventory 📦</h2><div class="sub">Products, prices, and stock quantities</div>
+<div class="panel"><h3>Add an item</h3><form id="itemForm">
+<label>Item name<input name="name" required placeholder="e.g. Notebook"></label><label>Quantity<input name="qty" type="number" min="0" value="0" required></label>
+<label>Purchase cost (₱)<input name="cost" type="number" min="0" step=".01" required></label><label>Selling price (₱)<input name="price" type="number" min="0" step=".01" required></label>
+<div class="wide actions"><button class="btn" type="submit">＋ Save item</button></div></form></div><div class="panel"><h3>My items</h3><input id="inventorySearch" class="searchbox" placeholder="Search item..."><div id="inventorySuggestions" class="suggestions"></div><div id="itemList"></div></div></section>
+<section id="stocks" class="page hidden"><h2>Stocks 🏡</h2><div class="sub">Track stock deliveries added to your home inventory</div>
+<div class="panel"><h3>Record stock movement</h3><form id="stockForm"><label>Item<select name="item" id="stockItem" required></select></label><label>Movement<select name="kind"><option value="delivery">Delivery (+)</option></select></label><label>Quantity<input name="qty" type="number" min="1" required></label><label>Date<input name="date" type="date" required></label><div class="wide"><label>Note (optional)<input name="note" placeholder="Supplier / customer / note"></label></div><div class="wide actions"><button class="btn mint">Save movement</button></div></form></div><div class="panel"><h3>Movement history</h3><div id="stockList"></div></div></section>
+<section id="customers" class="page hidden"><h2>Customers 💕</h2><div class="sub">Track drops, payments, transfers, and claims</div>
+<div class="panel"><h3>Add customer record</h3><form id="customerForm"><label>Mine / order date<input name="date" type="date" required></label><label>Dropping day<input name="droppingDate" type="date" required></label><label>Customer name<input name="name" required></label><label>Item<select name="item" id="customerItem" required></select></label><label>Quantity<input name="qty" type="number" min="1" required></label><label>Price (₱)<input name="price" type="number" min="0" step=".01" required></label><label>For transfer?<select name="transfer" id="transferSelect"><option>No</option><option>Yes</option></select></label><div id="transferFields" class="wide hidden"><label>Destination location<input name="destination" placeholder="Destination location"></label><label>Name of dropping area<input name="droppingArea" placeholder="Dropping area name"></label></div><label>Payment<select name="paid" id="paidSelect"><option>Unpaid</option><option>Paid</option></select></label>
+<div id="paymentMethodFields" class="wide hidden"><label>Paid via<select name="paymentMethod"><option value="">Choose payment method</option><option>GCash</option><option>Maya</option><option>Cash</option><option>Others</option></select></label></div><label>Claim status<select name="claimed"><option>Unclaimed</option><option>Claimed</option></select></label><label>Cashout received?<select name="cashout"><option>No</option><option>Yes</option></select></label><div class="wide actions"><button class="btn">Save customer</button></div></form></div><div class="panel"><h3>Customer records</h3><label>Filter by dropping day<input id="customerDropFilter" class="searchbox" type="date"></label><div class="muted">Customers are organized by the date their items were dropped.</div><div id="customerList"></div></div></section>
+<section id="profit" class="page hidden"><h2>Profit & Capital ✨</h2><div class="panel"><h3>Starting capital</h3><form id="capitalForm"><label class="wide">Starting capital (₱)<input name="capital" type="number" min="0" step=".01" required></label><div class="wide"><button class="btn lav">Save capital</button></div></form></div><div class="panel" id="profitDetails"></div></section>
+<section id="previous" class="page hidden"><h2>Previous Customers 🗂️</h2><div class="sub">Completed customer records and purchase history</div><div class="panel"><h3>Top 3 Customers 🏆</h3><div class="muted">Ranking is based on the number of different dropping days, not the number of items received on one day.</div><div id="topCustomers"></div></div><div class="panel"><h3>Customer archive</h3><input id="previousSearch" class="searchbox" placeholder="Search previous customer..."><div id="previousList"></div></div></section>
+<section id="expenses" class="page hidden"><h2>Other Expenses 💸</h2><div class="panel"><h3>Add expense</h3><form id="expenseForm"><label>Date<input name="date" type="date" required></label><label>Expense name<input name="name" required placeholder="e.g. Fare"></label><label class="wide">Amount (₱)<input name="amount" type="number" min="0" step=".01" required></label><div class="wide"><button class="btn">Save expense</button></div></form></div><div class="panel"><h3>Expense history</h3><div id="expenseList"></div></div></section>
+<section id="backup" class="page hidden"><h2>Backup & Restore 🌼</h2><div class="panel"><h3>Keep your records safe</h3><p class="muted">Download a backup before changing phones or clearing browser data.</p><div class="actions"><button class="btn mint" id="backupBtn">Download backup</button><label class="btn lav" style="display:inline-flex;align-items:center">Restore backup<input id="restoreFile" type="file" accept="application/json" hidden></label></div><p class="notice">Your records are saved in this browser on this device. Backup regularly.</p></div></section>
+</main>
+<nav>
+<button class="active" data-page="dashboard"><b>⌂</b>Home</button><button data-page="inventory"><b>▣</b>Items</button><button data-page="stocks"><b>▥</b>Stocks</button><button data-page="customers"><b>♡</b>Customers</button><button data-page="profit"><b>₱</b>Profit</button><button data-page="expenses"><b>＋</b>Expenses</button><button data-page="previous"><b>▤</b>Previous</button>
+</nav>
+<script>
+const KEY='wd_inventory_data_v3';
+const SECURE_KEY='wd_inventory_secure_v1';
+let db={items:[],movements:[],customers:[],previousCustomers:[],expenses:[],stockExpenses:[],capital:0};
+
+// Plain local storage: walang password at walang encryption.
+function loadData(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){
+      const saved=JSON.parse(raw);
+      db={...db,...saved};
+    }
+  }catch(err){
+    console.error('WD LIST data could not be loaded:',err);
+  }
+  db.items=db.items||[];
+  db.movements=db.movements||[];
+  db.customers=db.customers||[];
+  db.previousCustomers=db.previousCustomers||[];
+  db.expenses=db.expenses||[];
+  // One-time migration: preserve the purchase cost of deliveries already recorded.
+  if(!Array.isArray(db.stockExpenses)){
+    db.stockExpenses=db.movements.filter(m=>m.kind==='delivery').map(m=>{
+      const it=db.items.find(i=>i.id===m.item), unitCost=Number(m.unitCost??it?.cost??0);
+      return {id:crypto.randomUUID(),movementId:m.id,date:m.date||'',item:m.item,qty:Number(m.qty)||0,unitCost,total:(Number(m.qty)||0)*unitCost};
+    });
+  }
+  db.capital=Number(db.capital)||0;
+}
+const save=()=>{
+  try{
+    localStorage.setItem(KEY,JSON.stringify(db));
+    render();
+  }catch(err){
+    alert('Hindi na-save ang records. Pakitingnan kung puno na ang storage ng browser.');
+    console.error(err);
+  }
+};
+loadData();
+
+const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
+document.querySelectorAll('input[type=date]').forEach(x=>x.value=today());
+function options(id){document.getElementById(id).innerHTML=db.items.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')||'<option value="">Add an inventory item first</option>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function line(title,detail,right,buttons=''){return `<div class="item"><div><strong>${title}</strong><span class="muted">${detail}</span>${buttons}</div><strong>${right}</strong></div>`}
+function render(){
+ const allCustomerRecords=[...(db.customers||[]),...(db.previousCustomers||[])];
+ const remainingStockProfit=db.items.reduce((a,x)=>a+(Number(x.price)-Number(x.cost))*Number(x.qty||0),0);
+ const recordedDropProfit=allCustomerRecords.reduce((a,x)=>{const it=db.items.find(i=>i.id===x.item);const unitCost=Number(x.unitCostAtDrop??it?.cost??0);const unitPrice=Number(x.price??it?.price??0);return a+(unitPrice-unitCost)*(Number(x.qty)||0)},0);
+ const potential=remainingStockProfit+recordedDropProfit;
+ const stockCost=(db.stockExpenses||[]).reduce((a,x)=>a+(Number(x.total)||0),0);
+ const receivedGross=allCustomerRecords.filter(x=>x.claimed==='Claimed').reduce((a,x)=>{const it=db.items.find(i=>i.id===x.item);const unitCost=Number(x.unitCostAtDrop??it?.cost??0);const unitPrice=Number(x.price??it?.price??0);return a+(unitPrice-unitCost)*(Number(x.qty)||0)},0);
+ const expenses=db.expenses.reduce((a,x)=>a+(Number(x.amount)||0),0);
+ const received=receivedGross-expenses;
+ const stock=db.items.reduce((a,x)=>a+x.qty,0);
+ sItems.textContent=db.items.length;sStocks.textContent=stock;sPotential.textContent=money(potential);sReceived.textContent=money(received);sExpenses.textContent=money(expenses);sCapital.textContent=money(db.capital-stockCost-expenses);
+ const iq=(inventorySearch?.value||'').trim().toLowerCase(); const matchedItems=db.items.filter(x=>!iq||x.name.toLowerCase().includes(iq)||similar(x.name,iq));
+ itemList.innerHTML=matchedItems.map(x=>line(esc(x.name),`Cost ${money(x.cost)} · Sell ${money(x.price)} · Profit/item ${money(x.price-x.cost)}`,`Qty ${x.qty}`,`<div class="actions"><button class="btnline" onclick="editItem('${x.id}')">Edit</button><button class="btnline" onclick="delItem('${x.id}')">Delete</button></div>`)).join('')||'<div class="empty">No matching items 🌷</div>'; if(inventorySuggestions) inventorySuggestions.textContent=iq&&matchedItems.length?`Suggestions: ${matchedItems.slice(0,5).map(x=>x.name).join(', ')}`:'';
+ options('stockItem');options('customerItem');
+ stockList.innerHTML=db.movements.slice().reverse().map(x=>{let it=db.items.find(i=>i.id===x.item);return line(esc(it?.name||'Deleted item'),`${x.date} · ${esc(x.note||'')}`,`${x.kind==='delivery'?'+':'−'}${x.qty}`,`<div class="actions"><button class="btnline" onclick="editMovement('${x.id}')">Edit</button><button class="btnline" onclick="delMovement('${x.id}')">Delete</button></div>`)}).join('')||'<div class="empty">No stock movements yet</div>';
+ const dropFilter=customerDropFilter.value;
+ const activeCustomers=db.customers.filter(x=>!dropFilter||(x.droppingDate||x.date)===dropFilter);
+ const customerGroups=new Map();
+ activeCustomers.forEach(x=>{const day=x.droppingDate||x.date||'Undated';if(!customerGroups.has(day))customerGroups.set(day,[]);customerGroups.get(day).push(x)});
+ customerList.innerHTML=[...customerGroups.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([day,records])=>`<div class="panel" style="margin:12px 0;padding:12px"><h3>📅 Dropping day: ${esc(day)} <span class="pill">${records.length} customer${records.length===1?'':'s'}</span></h3>${records.slice().reverse().map(x=>{const transfer=x.transfer==='Yes'?`Transfer: ${esc(x.destination||'—')} · Dropping area: ${esc(x.droppingArea||'—')}`:'No transfer';return line(esc(x.name),`Order date: ${esc(x.date||'—')} · ${esc(db.items.find(it=>it.id===x.item)?.name||'Item')} × ${x.qty} · ${transfer}`,money(x.price*x.qty),`<div class="actions"><span class="pill ${x.paid==='Paid'?'status-good':'status-bad'}">${x.paid||'Unpaid'}${x.paid==='Paid'&&x.paymentMethod?' · '+esc(x.paymentMethod):''}</span><span class="pill ${x.claimed==='Claimed'?'status-good':'status-bad'}">${x.claimed||'Unclaimed'}</span><span class="pill ${x.cashout==='Yes'?'status-good':'status-bad'}">Cashout: ${x.cashout||'No'}</span><button class="btnline" onclick="setCustomerStatus('${x.id}','paid')">Payment</button><button class="btnline" onclick="setCustomerStatus('${x.id}','claimed')">Claim</button><button class="btnline" onclick="setCustomerStatus('${x.id}','cashout')">Cashout</button><button class="btnline" onclick="editCustomer('${x.id}')">Edit</button><button class="btnline" onclick="delCustomer('${x.id}')">Delete / Archive</button></div>`) }).join('')}</div>`).join('')||'<div class="empty">No customer records for this dropping day</div>';
+ const pq=(previousSearch?.value||'').trim().toLowerCase();
+ const archiveGroups=new Map();
+ db.previousCustomers.forEach(x=>{const key=(x.name||'').trim().toLowerCase();if(!archiveGroups.has(key))archiveGroups.set(key,[]);archiveGroups.get(key).push(x)});
+ const archivedGroups=[...archiveGroups.values()].filter(records=>!pq||records[0].name.toLowerCase().includes(pq));
+ const rankings=[...archiveGroups.entries()].map(([key,records])=>({name:records[0].name,days:new Set(records.map(x=>x.droppingDate||x.date||x.archivedAt||'Undated')).size})).sort((a,b)=>b.days-a.days||a.name.localeCompare(b.name)).slice(0,3);
+ topCustomers.innerHTML=rankings.map((x,i)=>line(['🥇','🥈','🥉'][i]+' '+esc(x.name),`${x.days} ${x.days===1?'dropping day':'dropping days'}`,`Top ${i+1}`)).join('')||'<div class="empty">No completed customers to rank yet</div>';
+ previousList.innerHTML=archivedGroups.map(records=>{
+   const dropDays=[...new Set(records.map(x=>x.droppingDate||x.date||x.archivedAt||'Undated'))];
+   const history=records.slice().sort((a,b)=>(a.droppingDate||a.date||'').localeCompare(b.droppingDate||b.date||'')).map(x=>`${esc(x.droppingDate||x.date||'Undated')}: ${esc(db.items.find(it=>it.id===x.item)?.name||x.itemName||'Item')} × ${x.qty}${x.paymentMethod?' · Paid via '+esc(x.paymentMethod):''}`).join(' | ');
+   const total=records.reduce((sum,x)=>sum+(Number(x.price)||0)*(Number(x.qty)||0),0);
+   const actions=records.map(x=>`<button class="btnline" onclick="editPrevious('${x.id}')">Edit record</button><button class="btnline" onclick="delPrevious('${x.id}')">Delete record</button>`).join('');
+   return line(esc(records[0].name),`${dropDays.length} ${dropDays.length===1?'dropping day':'dropping days'} · ${history}`,money(total),`<div class="actions">${actions}</div>`);
+ }).join('')||'<div class="empty">No previous customers yet</div>';
+ expenseList.innerHTML=db.expenses.slice().reverse().map(x=>line(esc(x.name),x.date,money(x.amount),`<div class="actions"><button class="btnline" onclick="delExpense('${x.id}')">Delete</button></div>`)).join('')||'<div class="empty">No expenses yet</div>';
+ profitDetails.innerHTML=`<h3>Business summary</h3>${line('Starting capital','',money(db.capital),`<div class="actions"><button class="btnline" onclick="editStartingCapital()">Edit</button></div>`)}${line('Stock expenses','Total recorded delivery purchases',money(stockCost))}${line('Potential profit','Lifetime profit: recorded drops + remaining stock',money(potential))}${line('Received profit','Claimed profit less other expenses',money(received))}${line('Gross received profit','Claimed customer profit before other expenses',money(receivedGross))}${line('Other expenses','Deducted from received profit',money(expenses))}${line('Capital balance','Starting capital − stock expenses − other expenses',money(db.capital-stockCost-expenses))}<div class="panel"><h3>Stock expense records</h3>${(db.stockExpenses||[]).slice().reverse().map(x=>line(esc(db.items.find(i=>i.id===x.item)?.name||'Stock purchase'),`${esc(x.date||'')} · ${x.qty||0} pcs · Unit cost ${money(x.unitCost)}`,money(x.total),`<div class="actions"><button class="btnline" onclick="editStockExpense('${x.id}')">Edit</button></div>`)).join('')||'<div class="empty">No stock expenses recorded</div>'}</div><div class="panel"><h3>Other expense records</h3>${db.expenses.slice().reverse().map(x=>line(esc(x.name),esc(x.date||''),money(x.amount),`<div class="actions"><button class="btnline" onclick="editExpense('${x.id}')">Edit</button><button class="btnline" onclick="delExpense('${x.id}')">Delete</button></div>`)).join('')||'<div class="empty">No other expenses recorded</div>'}</div>`;
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.page))});
+itemForm.onsubmit=e=>{e.preventDefault();let f=new FormData(itemForm);db.items.push({id:crypto.randomUUID(),name:f.get('name'),qty:+f.get('qty'),cost:+f.get('cost'),price:+f.get('price')});itemForm.reset();itemForm.qty.value=0;save()};
+window.editItem=id=>{let x=db.items.find(a=>a.id===id);let name=prompt('Item name',x.name);if(name===null)return;let qty=prompt('Quantity',x.qty);let cost=prompt('Purchase cost',x.cost);let price=prompt('Selling price',x.price);if(qty===null||cost===null||price===null)return;Object.assign(x,{name,qty:+qty,cost:+cost,price:+price});save()};
+window.delItem=id=>{if(confirm('Delete this item?')){db.items=db.items.filter(x=>x.id!==id);save()}};
+stockForm.onsubmit=e=>{e.preventDefault();let f=new FormData(stockForm),it=db.items.find(x=>x.id===f.get('item')),qty=+f.get('qty');if(!it||!Number.isInteger(qty)||qty<1)return;const movementId=crypto.randomUUID(),unitCost=Number(it.cost)||0;it.qty+=qty;db.movements.push({id:movementId,item:it.id,qty,kind:'delivery',date:f.get('date'),note:f.get('note'),unitCost});db.stockExpenses.push({id:crypto.randomUUID(),movementId,date:f.get('date'),item:it.id,qty,unitCost,total:qty*unitCost});stockForm.reset();stockForm.date.value=today();save()};
+window.editMovement=id=>{const m=db.movements.find(x=>x.id===id);if(!m)return;const current=db.items.find(i=>i.id===m.item);const itemName=prompt('Item name',current?.name||'');if(itemName===null)return;const nextItem=db.items.find(i=>i.name.trim().toLowerCase()===itemName.trim().toLowerCase());if(!nextItem){alert('Hindi makita ang item. Gamitin ang eksaktong pangalan ng item sa Inventory.');return}const qtyText=prompt('Quantity',m.qty);if(qtyText===null)return;const qty=Number(qtyText);if(!Number.isInteger(qty)||qty<1){alert('Maglagay ng valid na quantity (1 pataas).');return}const date=prompt('Date (YYYY-MM-DD)',m.date||today());if(date===null)return;const note=prompt('Note',m.note||'');if(note===null)return;Object.assign(m,{item:nextItem.id,qty,date,note});save()};
+window.delMovement=id=>{const m=db.movements.find(x=>x.id===id);if(!m)return;if(!confirm('Delete movement history only? Hindi gagalawin ang natitirang inventory at stock expense.'))return;db.movements=db.movements.filter(x=>x.id!==id);save()};
+customerForm.onsubmit=e=>{e.preventDefault();let f=new FormData(customerForm),it=db.items.find(x=>x.id===f.get('item')),qty=Number(f.get('qty'));if(!it||!Number.isInteger(qty)||qty<1)return;if(it.qty<qty){alert(`Kulang ang stock. Available: ${it.qty} pcs.`);return}it.qty-=qty;db.customers.push({id:crypto.randomUUID(),date:f.get('date'),droppingDate:f.get('droppingDate')||f.get('date'),name:f.get('name'),item:f.get('item'),qty,stockDeducted:true,price:+f.get('price'),unitCostAtDrop:Number(it.cost)||0,transfer:f.get('transfer'),destination:f.get('destination')||'',droppingArea:f.get('droppingArea')||'',paid:f.get('paid'),paymentMethod:f.get('paid')==='Paid'?(f.get('paymentMethod')||'Others'):'',claimed:f.get('claimed'),cashout:f.get('cashout')||'No'});customerForm.reset();customerForm.date.value=today();customerForm.droppingDate.value=today();transferFields.classList.add('hidden');transferFields.querySelectorAll('input').forEach(i=>i.required=false);paymentMethodFields.classList.add('hidden');paymentMethodFields.querySelector('select').required=false;save()};
+function promptCustomerFields(x){
+ const name=prompt('Customer name',x.name||'');if(name===null)return null;
+ const date=prompt('Mine / order date (YYYY-MM-DD)',x.date||today());if(date===null)return null;
+ const droppingDate=prompt('Dropping day (YYYY-MM-DD)',x.droppingDate||x.date||today());if(droppingDate===null)return null;
+ const itemName=prompt('Item name (exactly as in Inventory)',db.items.find(i=>i.id===x.item)?.name||x.itemName||'');if(itemName===null)return null;
+ const item=db.items.find(i=>i.name.trim().toLowerCase()===itemName.trim().toLowerCase());if(!item){alert('Hindi makita ang item. Gamitin ang eksaktong pangalan sa Inventory.');return null}
+ const qtyText=prompt('Quantity',x.qty);if(qtyText===null)return null;const qty=Number(qtyText);if(!Number.isInteger(qty)||qty<1){alert('Maglagay ng valid na quantity (1 pataas).');return null}
+ const priceText=prompt('Price per item (₱)',x.price);if(priceText===null)return null;const price=Number(priceText);if(!Number.isFinite(price)||price<0){alert('Invalid na presyo.');return null}
+ const transfer=prompt('For transfer? Type Yes or No',x.transfer||'No');if(transfer===null)return null;
+ const destination=transfer.toLowerCase()==='yes'?(prompt('Destination location',x.destination||'')??null):'';if(destination===null)return null;
+ const droppingArea=transfer.toLowerCase()==='yes'?(prompt('Name of dropping area',x.droppingArea||'')??null):'';if(droppingArea===null)return null;
+ const paid=prompt('Payment status: Paid or Unpaid',x.paid||'Unpaid');if(paid===null)return null;
+ const paymentMethod=paid.toLowerCase()==='paid'?(prompt('Payment method: GCash, Maya, Cash, or Others',x.paymentMethod||'GCash')??null):'';if(paymentMethod===null)return null;
+ const claimed=prompt('Claim status: Claimed or Unclaimed',x.claimed||'Unclaimed');if(claimed===null)return null;
+ const cashout=prompt('Cashout received? Yes or No',x.cashout||'No');if(cashout===null)return null;
+ return {name,date,droppingDate,item:item.id,itemName:item.name,qty,price,transfer:transfer.toLowerCase()==='yes'?'Yes':'No',destination,droppingArea,paid:paid.toLowerCase()==='paid'?'Paid':'Unpaid',paymentMethod,claimed:claimed.toLowerCase()==='claimed'?'Claimed':'Unclaimed',cashout:cashout.toLowerCase()==='yes'?'Yes':'No'};
+}
+window.editCustomer=id=>{const x=db.customers.find(a=>a.id===id);if(!x)return;const fields=promptCustomerFields(x);if(!fields)return;if(x.stockDeducted){const oldItem=db.items.find(i=>i.id===x.item),newItem=db.items.find(i=>i.id===fields.item);if(!newItem)return;const available=(newItem.qty||0)+(oldItem?.id===newItem.id?Number(x.qty)||0:0);if(available<fields.qty){alert(`Kulang ang stock para sa edit. Available: ${available} pcs.`);return}if(oldItem)oldItem.qty+=Number(x.qty)||0;newItem.qty-=fields.qty;}Object.assign(x,fields);save()};
+window.editPrevious=id=>{const x=db.previousCustomers.find(a=>a.id===id);if(!x)return;const fields=promptCustomerFields(x);if(!fields)return;Object.assign(x,fields);save()};
+window.delPrevious=id=>{const x=db.previousCustomers.find(a=>a.id===id);if(!x)return;if(confirm('Permanently delete this previous customer record?')){db.previousCustomers=db.previousCustomers.filter(a=>a.id!==id);save()}};
+function archiveEligible(x){return x.paid==='Paid'&&x.claimed==='Claimed'&&x.cashout==='Yes'}
+window.setCustomerStatus=(id,field)=>{const x=db.customers.find(a=>a.id===id);if(!x)return;const vals={paid:['Unpaid','Paid'],claimed:['Unclaimed','Claimed'],cashout:['No','Yes']}[field];if(field==='paid'&&x.paid!=='Paid'){const choice=prompt('Paid via? Type 1 for GCash, 2 for Maya, 3 for Cash, or 4 for Others.','1');if(choice===null)return;const methods={'1':'GCash','2':'Maya','3':'Cash','4':'Others'};if(!methods[choice]){alert('Please choose 1, 2, 3, or 4.');return}x.paymentMethod=methods[choice]}x[field]=x[field]===vals[1]?vals[0]:vals[1];if(x.paid!=='Paid')x.paymentMethod='';if(archiveEligible(x)){db.customers=db.customers.filter(a=>a.id!==id);db.previousCustomers.push({...x,itemName:db.items.find(i=>i.id===x.item)?.name||'Item',archivedAt:today()})}save()};
+window.toggleClaim=id=>window.setCustomerStatus(id,'claimed');
+window.delCustomer=id=>{const x=db.customers.find(a=>a.id===id);if(!x)return;if(confirm('Delete customer record only? Hindi ibabalik ang na-drop/nabentang stock sa inventory.')){db.customers=db.customers.filter(a=>a.id!==id);save()}};
+expenseForm.onsubmit=e=>{e.preventDefault();let f=new FormData(expenseForm);db.expenses.push({id:crypto.randomUUID(),date:f.get('date'),name:f.get('name'),amount:+f.get('amount')});expenseForm.reset();expenseForm.date.value=today();save()};
+window.editStartingCapital=()=>{const value=prompt('Starting capital (₱)',db.capital);if(value===null)return;const n=Number(value);if(!Number.isFinite(n)||n<0){alert('Invalid amount.');return}db.capital=n;capitalForm.capital.value=n;save()};
+window.editStockExpense=id=>{const x=(db.stockExpenses||[]).find(a=>a.id===id);if(!x)return;const qtyText=prompt('Purchased quantity',x.qty);if(qtyText===null)return;const qty=Number(qtyText);if(!Number.isFinite(qty)||qty<0){alert('Invalid quantity.');return}const unitText=prompt('Purchase cost per item (₱)',x.unitCost);if(unitText===null)return;const unitCost=Number(unitText);if(!Number.isFinite(unitCost)||unitCost<0){alert('Invalid cost.');return}x.qty=qty;x.unitCost=unitCost;x.total=qty*unitCost;save()};
+window.editExpense=id=>{const x=db.expenses.find(a=>a.id===id);if(!x)return;const date=prompt('Expense date (YYYY-MM-DD)',x.date||today());if(date===null)return;const name=prompt('Expense name',x.name||'');if(name===null)return;const amountText=prompt('Amount (₱)',x.amount);if(amountText===null)return;const amount=Number(amountText);if(!Number.isFinite(amount)||amount<0){alert('Invalid amount.');return}Object.assign(x,{date,name,amount});save()};
+window.delExpense=id=>{if(confirm('Delete this expense?')){db.expenses=db.expenses.filter(x=>x.id!==id);save()}};
+capitalForm.onsubmit=e=>{e.preventDefault();db.capital=+new FormData(capitalForm).get('capital');save()};
+backupBtn.onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='WD-Inventory-backup.json';a.click();URL.revokeObjectURL(u)};
+restoreFile.onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!d.items||!d.customers)throw Error();db=d;if(!Array.isArray(db.stockExpenses))db.stockExpenses=[];save();alert('Backup restored!')}catch{alert('Invalid backup file.')}e.target.value=''};
+function similar(a,b){a=a.toLowerCase();b=b.toLowerCase();if(a.includes(b)||b.includes(a))return true;if(Math.abs(a.length-b.length)>2)return false;let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next}return row[b.length]<=2}
+inventorySearch.oninput=()=>render();customerDropFilter.onchange=()=>render();previousSearch.oninput=()=>render();
+transferSelect.onchange=()=>{transferFields.classList.toggle('hidden',transferSelect.value!=='Yes');transferFields.querySelectorAll('input').forEach(i=>i.required=transferSelect.value==='Yes')};
+paidSelect.onchange=()=>{paymentMethodFields.classList.toggle('hidden',paidSelect.value!=='Paid');paymentMethodFields.querySelector('select').required=paidSelect.value==='Paid'};
+capitalForm.capital.value=db.capital;
+
+</script></body></html>
